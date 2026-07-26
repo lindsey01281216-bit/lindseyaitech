@@ -1,0 +1,1147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lindsey AI Tech | AI Growth Workflow</title>
+  <meta name="description" content="AI Growth Workflow for e commerce and service brands. Content, ads, customer data and reports connected into one clearer growth system.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050810;
+      --ink: #f4f7fb;
+      --muted: #a4afc0;
+      --soft: #667085;
+      --line: rgba(255, 255, 255, .12);
+      --panel: rgba(8, 12, 24, .72);
+      --panel-strong: rgba(10, 16, 31, .88);
+      --emerald: #10b981;
+      --blue: #38bdf8;
+      --violet: #8b5cf6;
+      --amber: #f59e0b;
+      --danger: #fb7185;
+      --radius: 8px;
+      --ease: cubic-bezier(.2, .8, .2, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 50% 12%, rgba(56, 189, 248, .16), transparent 28rem),
+        radial-gradient(circle at 80% 24%, rgba(139, 92, 246, .18), transparent 24rem),
+        radial-gradient(circle at 20% 72%, rgba(16, 185, 129, .12), transparent 26rem),
+        var(--bg);
+      color: var(--ink);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.9), transparent 78%);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, transparent, rgba(255,255,255,.026), transparent);
+      background-size: 100% 7px;
+      opacity: .35;
+      z-index: 20;
+    }
+
+    h1, h2, h3, .display { font-family: "Space Grotesk", Inter, sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+    .eyebrow {
+      color: var(--emerald);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      transition: background .25s var(--ease), border-color .25s var(--ease);
+      border-bottom: 1px solid transparent;
+    }
+
+    .nav.scrolled {
+      background: rgba(5, 8, 16, .76);
+      backdrop-filter: blur(18px);
+      border-color: rgba(255,255,255,.1);
+    }
+
+    .nav-inner {
+      width: min(1240px, calc(100% - 32px));
+      height: 72px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, #fff, var(--emerald) 28%, #083d39 70%);
+      box-shadow: 0 0 28px rgba(16,185,129,.45);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      border: 1px solid rgba(255,255,255,.09);
+      background: rgba(255,255,255,.04);
+      border-radius: 999px;
+    }
+
+    .nav-links a {
+      padding: 9px 14px;
+      color: var(--muted);
+      font-size: 14px;
+      border-radius: 999px;
+      transition: color .2s var(--ease), background .2s var(--ease);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+      background: rgba(255,255,255,.08);
+    }
+
+    .nav-cta, .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(16,185,129,.45);
+      background: rgba(16,185,129,.14);
+      color: #eafff8;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(16,185,129,.12);
+      transition: transform .2s var(--ease), box-shadow .2s var(--ease), background .2s var(--ease);
+    }
+
+    .nav-cta:hover, .btn:hover {
+      transform: translateY(-2px);
+      background: rgba(16,185,129,.22);
+      box-shadow: 0 0 38px rgba(16,185,129,.26);
+    }
+
+    .btn.secondary {
+      border-color: rgba(255,255,255,.16);
+      background: rgba(255,255,255,.05);
+      box-shadow: none;
+      color: var(--ink);
+    }
+
+    .hero {
+      min-height: 100svh;
+      position: relative;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+      padding: 120px 0 72px;
+      border-bottom: 1px solid rgba(255,255,255,.09);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .78;
+      transform: scale(1.08);
+      animation: lifeformDrift 14s var(--ease) infinite alternate;
+      filter: saturate(1.12) contrast(1.08);
+    }
+
+    .hero-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(5,8,16,.9), rgba(5,8,16,.3) 42%, rgba(5,8,16,.78)),
+        linear-gradient(180deg, rgba(5,8,16,.22), rgba(5,8,16,.35) 55%, #050810 100%);
+    }
+
+    .orbital {
+      position: absolute;
+      inset: 12% 9% 8%;
+      z-index: -1;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 50%;
+      transform: rotate(-8deg);
+      opacity: .55;
+    }
+
+    .orbital::before, .orbital::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 24px var(--emerald);
+      animation: orbitPulse 4s var(--ease) infinite;
+    }
+
+    .orbital::before { top: 18%; left: 17%; }
+    .orbital::after { right: 21%; bottom: 16%; animation-delay: 1.2s; background: var(--blue); box-shadow: 0 0 24px var(--blue); }
+
+    .hero-content {
+      width: min(980px, calc(100% - 40px));
+      margin-inline: auto;
+      text-align: center;
+      transform: translateY(16px);
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 999px;
+      background: rgba(5,8,16,.48);
+      backdrop-filter: blur(16px);
+      color: #d6fff2;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .hero-kicker span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 18px var(--emerald);
+    }
+
+    h1 {
+      max-width: 980px;
+      margin: 30px auto 0;
+      font-size: clamp(54px, 9vw, 132px);
+      line-height: .88;
+      letter-spacing: -.06em;
+      text-wrap: balance;
+    }
+
+    .hero-sub {
+      max-width: 760px;
+      margin: 30px auto 0;
+      color: rgba(244,247,251,.86);
+      font-size: clamp(17px, 2vw, 23px);
+      line-height: 1.55;
+      text-wrap: balance;
+    }
+
+    .hero-line {
+      width: min(680px, 100%);
+      margin: 24px auto 0;
+      color: rgba(164,175,192,.9);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 34px;
+    }
+
+    .hero-dock {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      width: min(920px, calc(100% - 40px));
+      margin: 54px auto 0;
+    }
+
+    .dock-card {
+      min-height: 120px;
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(5,8,16,.58);
+      backdrop-filter: blur(18px);
+      text-align: left;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .dock-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 0%, var(--accent), transparent 42%);
+      opacity: .2;
+      pointer-events: none;
+    }
+
+    .dock-card h3 {
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: -.02em;
+      position: relative;
+    }
+
+    .dock-card p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      position: relative;
+    }
+
+    section {
+      padding: 104px 0;
+      position: relative;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 56px;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+
+    .section-head h2 {
+      margin: 10px 0 0;
+      font-size: clamp(36px, 5vw, 70px);
+      line-height: .96;
+      letter-spacing: -.045em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .problem {
+      min-height: 170px;
+      padding: 20px;
+      border-top: 1px solid rgba(255,255,255,.14);
+      background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
+    }
+
+    .problem strong {
+      display: block;
+      margin-bottom: 14px;
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: 22px;
+      letter-spacing: -.03em;
+    }
+
+    .problem p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .service-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 560px;
+      padding: 24px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.026));
+      transition: transform .25s var(--ease), border-color .25s var(--ease), box-shadow .25s var(--ease);
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: color-mix(in srgb, var(--accent), white 10%);
+      box-shadow: 0 0 42px color-mix(in srgb, var(--accent), transparent 80%);
+    }
+
+    .service-card .tag {
+      width: fit-content;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--accent), transparent 55%);
+      color: color-mix(in srgb, var(--accent), white 20%);
+      background: color-mix(in srgb, var(--accent), transparent 90%);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .service-card h3 {
+      margin: 22px 0 0;
+      font-size: 31px;
+      letter-spacing: -.04em;
+    }
+
+    .service-card .for {
+      min-height: 74px;
+      margin: 12px 0 22px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .service-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 11px;
+    }
+
+    .service-card li {
+      display: flex;
+      gap: 10px;
+      color: rgba(244,247,251,.84);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .service-card li::before {
+      content: "";
+      flex: 0 0 7px;
+      width: 7px;
+      height: 7px;
+      margin-top: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 16px var(--accent);
+    }
+
+    .service-card .card-cta {
+      margin-top: auto;
+      padding-top: 26px;
+      color: color-mix(in srgb, var(--accent), white 30%);
+      font-weight: 800;
+    }
+
+    .workflow {
+      border-top: 1px solid rgba(255,255,255,.1);
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      background:
+        linear-gradient(90deg, rgba(16,185,129,.07), rgba(56,189,248,.035), rgba(139,92,246,.06)),
+        rgba(255,255,255,.018);
+    }
+
+    .workflow-rail {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-top: 42px;
+      position: relative;
+    }
+
+    .step {
+      min-height: 190px;
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.11);
+      background: rgba(5,8,16,.52);
+      backdrop-filter: blur(16px);
+    }
+
+    .step span {
+      color: var(--emerald);
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .step h3 {
+      margin: 28px 0 0;
+      font-size: 18px;
+      line-height: 1.2;
+      letter-spacing: -.02em;
+    }
+
+    .packages {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .package {
+      padding: 24px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.11);
+      background: rgba(255,255,255,.04);
+    }
+
+    .package h3 {
+      margin: 0;
+      font-size: 26px;
+      letter-spacing: -.035em;
+    }
+
+    .package p {
+      min-height: 52px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .package ul {
+      margin: 0;
+      padding-left: 18px;
+      color: rgba(244,247,251,.82);
+      line-height: 1.9;
+      font-size: 14px;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .case {
+      display: grid;
+      grid-template-columns: .65fr 1fr 1fr 1fr;
+      gap: 18px;
+      padding: 22px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(255,255,255,.035);
+    }
+
+    .case h3 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -.03em;
+    }
+
+    .case small {
+      display: block;
+      margin-top: 12px;
+      color: var(--soft);
+      font-weight: 700;
+    }
+
+    .case strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--ink);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+    }
+
+    .case p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 14px;
+    }
+
+    .tools-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .tool {
+      padding: 11px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color: rgba(244,247,251,.8);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .about-panel {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 36px;
+      padding: 34px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.11);
+      background: linear-gradient(135deg, rgba(16,185,129,.09), rgba(139,92,246,.07), rgba(255,255,255,.025));
+    }
+
+    .about-panel h2 {
+      margin: 10px 0 0;
+      font-size: clamp(34px, 5vw, 64px);
+      line-height: .98;
+      letter-spacing: -.045em;
+    }
+
+    .about-panel p {
+      margin: 0 0 18px;
+      color: rgba(244,247,251,.82);
+      line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .contact-card {
+      padding: 28px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(5,8,16,.58);
+      backdrop-filter: blur(18px);
+    }
+
+    .contact-card h2 {
+      margin: 10px 0 16px;
+      font-size: clamp(38px, 5vw, 72px);
+      line-height: .96;
+      letter-spacing: -.05em;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    label {
+      color: rgba(244,247,251,.78);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.045);
+      color: var(--ink);
+      padding: 13px 14px;
+      outline: none;
+      transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+    }
+
+    textarea { min-height: 118px; resize: vertical; }
+    input:focus, textarea:focus, select:focus {
+      border-color: rgba(16,185,129,.65);
+      box-shadow: 0 0 0 4px rgba(16,185,129,.12);
+    }
+
+    select option { color: #06101c; }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 40;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(16,185,129,.35);
+      background: rgba(5,8,16,.88);
+      color: var(--ink);
+      box-shadow: 0 0 36px rgba(16,185,129,.18);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity .25s var(--ease), transform .25s var(--ease);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid rgba(255,255,255,.1);
+      color: var(--muted);
+    }
+
+    footer .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .75s var(--ease), transform .75s var(--ease);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes lifeformDrift {
+      from { transform: scale(1.08) translate3d(0, 0, 0); }
+      to { transform: scale(1.15) translate3d(1.5%, -1.5%, 0); }
+    }
+
+    @keyframes orbitPulse {
+      0%, 100% { opacity: .45; transform: scale(.8); }
+      50% { opacity: 1; transform: scale(1.35); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 104px; }
+      .hero-dock, .problem-grid, .service-grid, .packages, .section-head, .about-panel, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .service-card { min-height: auto; }
+      .workflow-rail {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .case {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .wrap, .hero-content, .hero-dock { width: min(100% - 28px, 1160px); }
+      .nav-inner { width: min(100% - 24px, 1240px); height: 64px; }
+      .nav-cta { display: none; }
+      h1 { font-size: clamp(46px, 16vw, 76px); }
+      section { padding: 72px 0; }
+      .workflow-rail { grid-template-columns: 1fr; }
+      .problem { min-height: auto; }
+      .dock-card { min-height: auto; }
+    }
+  
+  </style>
+</head>
+<body>
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#home" aria-label="Lindsey AI Tech home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Lindsey AI Tech</span>
+      </a>
+      <div class="nav-links" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="nav-cta" href="mailto:xiaoan-lindsey@coze.email">Contact</a>
+    </div>
+  </nav>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="assets/ai-growth-lifeform.png" alt="">
+      </div>
+      <div class="orbital" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="hero-kicker"><span></span>AI Growth Workflow Studio</div>
+        <h1>AI Growth Workflow for E Commerce Brands</h1>
+        <p class="hero-sub">I help TikTok, Shopee and service brands build better content, clearer customer journeys and smarter growth reports with AI.</p>
+        <p class="hero-line">I help e commerce and service brands turn content, ads, customer data and AI tools into a clear growth workflow.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#contact">Book a Growth Audit</a>
+          <a class="btn secondary" href="#services">View Services</a>
+        </div>
+      </div>
+      <div class="hero-dock reveal">
+        <a class="dock-card" style="--accent: var(--emerald)" href="#ecommerce">
+          <h3>E Commerce Growth</h3>
+          <p>Content testing, product conversion, Shopee structure and weekly action reports.</p>
+        </a>
+        <a class="dock-card" style="--accent: var(--violet)" href="#geo">
+          <h3>GEO</h3>
+          <p>Make your brand easier for AI search engines to understand, cite and recommend.</p>
+        </a>
+        <a class="dock-card" style="--accent: var(--blue)" href="#meta">
+          <h3>Meta Ads</h3>
+          <p>Clearer ad testing, lead quality review, landing page feedback and follow-up logic.</p>
+        </a>
+      </div>
+    </section>
+
+
+    <section>
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Why workflow first</div>
+            <h2>Growth gets messy when every channel works alone.</h2>
+          </div>
+          <p>Most teams already have content, ads, product pages, customer chats and reports. The problem is that these pieces do not talk to each other. Lindsey builds the operating workflow between them.</p>
+        </div>
+        <div class="problem-grid">
+          <div class="problem reveal"><strong>Slow testing</strong><p>Content ideas stay in scattered notes, so TikTok, Shopee and Meta tests move slower than the market.</p></div>
+          <div class="problem reveal"><strong>Weak journeys</strong><p>Customers click, ask questions, compare options and disappear because the follow-up path is unclear.</p></div>
+          <div class="problem reveal"><strong>Unclear data</strong><p>Reports exist, but the team still cannot see what to improve next week.</p></div>
+          <div class="problem reveal"><strong>AI without system</strong><p>Tools create output, but without a workflow they do not become repeatable growth decisions.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Three entry points</div>
+            <h2>Choose the part of growth that needs structure first.</h2>
+          </div>
+          <p>Each service is designed as a workflow, not a one-off task. The output should help your team test faster, understand customers better and make clearer next actions.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card reveal" id="ecommerce" style="--accent: var(--emerald)">
+            <span class="tag">01 / E Commerce</span>
+            <h3>E Commerce Growth</h3>
+            <p class="for">For TikTok and Shopee sellers who need faster content testing and better product conversion.</p>
+            <ul>
+              <li>TikTok content angles</li>
+              <li>Shopee product content</li>
+              <li>Product listing structure</li>
+              <li>Customer FAQ</li>
+              <li>Review and competitor analysis</li>
+              <li>WhatsApp lead flow</li>
+              <li>Weekly growth report</li>
+            </ul>
+            <a class="card-cta" href="#contact">View E Commerce Growth</a>
+          </article>
+          <article class="service-card reveal" id="geo" style="--accent: var(--violet)">
+            <span class="tag">02 / GEO</span>
+            <h3>GEO</h3>
+            <p class="for">For brands that want to be found, understood and cited by AI search engines.</p>
+            <ul>
+              <li>SEO and GEO content structure</li>
+              <li>FAQ content</li>
+              <li>Entity based content planning</li>
+              <li>Answer first page structure</li>
+              <li>Schema recommendations</li>
+              <li>Internal linking plan</li>
+              <li>AI citation readiness audit</li>
+            </ul>
+            <a class="card-cta" href="#contact">View GEO Service</a>
+          </article>
+          <article class="service-card reveal" id="meta" style="--accent: var(--blue)">
+            <span class="tag">03 / Meta Ads</span>
+            <h3>Meta Ads</h3>
+            <p class="for">For brands that need clearer ad testing, better lead quality and stronger follow up.</p>
+            <ul>
+              <li>Ad angle planning</li>
+              <li>Creative testing structure</li>
+              <li>Lead quality review</li>
+              <li>Landing page review</li>
+              <li>WhatsApp follow up flow</li>
+              <li>Weekly ad report</li>
+              <li>Sales feedback analysis</li>
+            </ul>
+            <a class="card-cta" href="#contact">View Meta Ads Service</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">The system</div>
+            <h2>How does the AI growth workflow work?</h2>
+          </div>
+          <p>The workflow turns scattered marketing activity into a monthly improvement loop: audit, structure, test, report and improve.</p>
+        </div>
+        <div class="workflow-rail">
+          <div class="step reveal"><span>01</span><h3>Audit your current content, ads and customer journey</h3></div>
+          <div class="step reveal"><span>02</span><h3>Clean and structure your business data</h3></div>
+          <div class="step reveal"><span>03</span><h3>Build content and testing frameworks</h3></div>
+          <div class="step reveal"><span>04</span><h3>Create customer stage and follow up logic</h3></div>
+          <div class="step reveal"><span>05</span><h3>Generate reports and next action plans</h3></div>
+          <div class="step reveal"><span>06</span><h3>Improve the workflow every month</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Service layers</div>
+            <h2>Start with an audit, then build the workflow.</h2>
+          </div>
+          <p>The easiest starting point is a focused Growth Audit. If the priority is clear, the work can move into setup or a monthly growth partner rhythm.</p>
+        </div>
+        <div class="packages">
+          <div class="package reveal">
+            <h3>Growth Audit</h3>
+            <p>For a first collaboration and a clear priority map.</p>
+            <ul>
+              <li>Current workflow review</li>
+              <li>Content and ad review</li>
+              <li>GEO review</li>
+              <li>Customer journey review</li>
+              <li>Priority action plan</li>
+            </ul>
+          </div>
+          <div class="package reveal">
+            <h3>Workflow Setup</h3>
+            <p>For teams ready to structure content, data and follow-up.</p>
+            <ul>
+              <li>Content workflow</li>
+              <li>Customer stage logic</li>
+              <li>Report template</li>
+              <li>AI prompt system</li>
+              <li>WhatsApp follow up framework</li>
+            </ul>
+          </div>
+          <div class="package reveal">
+            <h3>Monthly Growth Partner</h3>
+            <p>For brands that want ongoing review and workflow improvement.</p>
+            <ul>
+              <li>Monthly review</li>
+              <li>Content testing direction</li>
+              <li>GEO improvements</li>
+              <li>Meta Ads review</li>
+              <li>Report updates</li>
+              <li>Workflow optimization</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Anonymized work</div>
+            <h2>What have I built?</h2>
+          </div>
+          <p>Public work is shared without company names or sensitive business data. The goal is to show the kind of problems, systems and outcomes behind the work.</p>
+        </div>
+        <div class="work-grid">
+          <article class="case reveal">
+            <div><h3>AI Data Analysis Workflow</h3><small>Anonymized project</small></div>
+            <p><strong>Problem</strong>Data was available, but hard to turn into clear business decisions.</p>
+            <p><strong>What I Built</strong>An AI workflow that cleaned data, reviewed client stages and generated clearer reports.</p>
+            <p><strong>Result</strong>The team could review client priority faster and reduce manual analysis time.</p>
+          </article>
+          <article class="case reveal">
+            <div><h3>Shopee Growth Experience</h3><small>Anonymized project</small></div>
+            <p><strong>Problem</strong>A product store needed better content, product positioning and conversion flow.</p>
+            <p><strong>What I Did</strong>Improved product content, selling points, traffic direction and customer trust structure.</p>
+            <p><strong>Result</strong>Helped a Shopee growth project move from early traction to a stronger monthly revenue baseline.</p>
+          </article>
+          <article class="case reveal">
+            <div><h3>AI Content Scaling System</h3><small>Anonymized project</small></div>
+            <p><strong>Problem</strong>Content testing was too slow.</p>
+            <p><strong>What I Built</strong>A workflow to generate more visual and copy angles for faster testing.</p>
+            <p><strong>Result</strong>The team could test more ideas in less time.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <div class="eyebrow">Tools and systems</div>
+            <h2>The work connects marketing channels into one loop.</h2>
+          </div>
+          <p>Not just copywriting, not just media buying, not just AI tools. The value is in connecting content, ads, product pages, customer stages, reports and next actions.</p>
+        </div>
+        <div class="tools-strip reveal">
+          <span class="tool">TikTok Content</span>
+          <span class="tool">Shopee Product Content</span>
+          <span class="tool">Meta Ads</span>
+          <span class="tool">SEO</span>
+          <span class="tool">GEO</span>
+          <span class="tool">Customer FAQ</span>
+          <span class="tool">WhatsApp Flow</span>
+          <span class="tool">AI Reports</span>
+          <span class="tool">Growth Audit</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="about-panel reveal">
+          <div>
+            <div class="eyebrow">About</div>
+            <h2>Who is behind this AI growth workflow?</h2>
+          </div>
+          <div>
+            <p>I am an AI driven full stack marketer based in Malaysia. My work connects e commerce growth, GEO, Meta Ads, customer journeys and AI workflow systems.</p>
+            <p>I have experience in Shopee growth, TikTok content, Meta Ads, SEO, GEO, customer reporting and AI automation. I focus on building systems that help teams move faster and make clearer decisions.</p>
+            <p>The goal is simple: turn scattered marketing activity into a workflow your team can actually use every week.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-grid">
+          <div class="contact-card reveal">
+            <div class="eyebrow">Growth audit</div>
+            <h2>What do you need help with?</h2>
+            <p>Use this diagnostic form to describe where growth feels stuck. The first reply will focus on the clearest next workflow to improve.</p>
+            <p><a href="mailto:xiaoan-lindsey@coze.email">xiaoan-lindsey@coze.email</a></p>
+          </div>
+          <form class="contact-card form reveal" id="auditForm">
+            <div class="field">
+              <label for="business">Your business type</label>
+              <input id="business" name="business" placeholder="TikTok, Shopee, website, Meta Ads, or others">
+            </div>
+            <div class="field">
+              <label for="problem">What is your main problem now?</label>
+              <textarea id="problem" name="problem" placeholder="Content testing, sales conversion, reporting, lead quality..."></textarea>
+            </div>
+            <div class="field">
+              <label for="data">Do you already have customer data or reports?</label>
+              <select id="data" name="data">
+                <option>Yes, but it is messy</option>
+                <option>Yes, and it is organized</option>
+                <option>Not yet</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="team">Do you have a team, or are you working alone?</label>
+              <input id="team" name="team" placeholder="Solo founder, small team, agency team...">
+            </div>
+            <div class="field">
+              <label for="goal">What do you want to improve in the next 30 days?</label>
+              <textarea id="goal" name="goal" placeholder="Be specific. Better content output, clearer reports, stronger follow-up..."></textarea>
+            </div>
+            <div class="field">
+              <label for="whatsapp">WhatsApp number</label>
+              <input id="whatsapp" name="whatsapp" placeholder="+60...">
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com">
+            </div>
+            <button class="btn" type="submit">Request a Growth Audit</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong>Lindsey AI Tech</strong>
+      <a href="mailto:xiaoan-lindsey@coze.email">xiaoan-lindsey@coze.email</a>
+      <span>© 2026 Lindsey. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Thanks. I will get back to you soon.</div>
+
+  <script>
+    const nav = document.getElementById('nav');
+    const toast = document.getElementById('toast');
+    const form = document.getElementById('auditForm');
+    const revealEls = Array.from(document.querySelectorAll('.reveal'));
+
+    function updateNav() {
+      nav.classList.toggle('scrolled', window.scrollY > 12);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    revealEls.forEach((el) => observer.observe(el));
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      toast.classList.add('show');
+      form.reset();
+      window.setTimeout(() => toast.classList.remove('show'), 3200);
+    });
+
+    updateNav();
+    window.addEventListener('scroll', updateNav, { passive: true });
+  </script>
+</body>
+</html>
