@@ -1,0 +1,44 @@
+{
+  "_readme": "本文件由 Skill 工作台自动生成（勾了「上板」的技能 + works-extras.json 里的系统/agent 作品）。别手改——下次工作台保存会覆盖。网站项目从这里读取渲染作品板。tally=板上作品数，inventory=库存总量（含未上板），页面数字钩子二选一。",
+  "generated": "2026-07-26T23:14:53.044Z",
+  "tally": {
+    "skill": 0,
+    "system": 3,
+    "agent": 1
+  },
+  "inventory": {
+    "skill": 40,
+    "system": 3,
+    "agent": 14
+  },
+  "works": [
+    {
+      "name": "Lindsey Studio",
+      "type": "system",
+      "desc": "Personal multi-agent AI studio: 14 specialized agents, dispatch-ticket orchestration, goal-gated acceptance, scheduled content pipelines and a permission system — running my daily operations end to end.",
+      "source": "closed",
+      "github": ""
+    },
+    {
+      "name": "Content Workbench",
+      "type": "system",
+      "desc": "Versioned content review workbench: platform-native previews, comments that become agent tasks, approval chain, calendar-linked publish dates and one-click audit export.",
+      "source": "closed",
+      "github": ""
+    },
+    {
+      "name": "Report Generator",
+      "type": "system",
+      "desc": "Zero-AI weekly/monthly e-commerce report pipeline: drop two data exports, get bilingual report images with trends and attribution — pure code, deterministic output.",
+      "source": "closed",
+      "github": ""
+    },
+    {
+      "name": "Dispatch Playbook",
+      "type": "agent",
+      "desc": "Orchestrator skill encoding how work gets split, routed by capability, run in parallel, and accepted against verifiable criteria — the difference between a smart agent and a smart team.",
+      "source": "closed",
+      "github": ""
+    }
+  ]
+}
