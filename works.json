@@ -1,48 +1,52 @@
 {
-  "_readme": "本文件由 Skill 工作台自动生成（勾了「上板」的技能 + works-extras.json 里的系统/agent 作品）。别手改——下次工作台保存会覆盖。网站项目从这里读取渲染作品板。",
-  "generated": "2026-07-27T00:12:27.142Z",
+  "_readme": "本文件由 Skill 工作台自动生成（勾了「上板」的技能 + works-extras.json 里的系统/agent 作品）。别手改——下次工作台保存会覆盖。网站项目从这里读取渲染作品板。tally=板上作品数，inventory=库存总量（含未上板），页面数字钩子二选一。",
+  "generated": "2026-07-29T13:02:29.783Z",
   "tally": {
     "skill": 3,
-    "system": 2,
-    "agent": 2
+    "system": 3,
+    "agent": 1
   },
   "inventory": {
-    "skill": 40,
-    "system": 2,
+    "skill": 41,
+    "system": 3,
     "agent": 14
   },
   "works": [
     {
       "name": "Lindsey Studio",
       "type": "agent",
-      "desc": "Personal multi-agent AI studio: 14 specialized agents, dispatch-ticket orchestration, goal-gated acceptance, scheduled content pipelines and a permission system — running my daily operations end to end.",
+      "desc": "Personal multi agent AI studio: 14 specialized agents, dispatch ticket orchestration, goal gated acceptance, scheduled content pipelines and a permission system. It runs my daily operations end to end.",
       "source": "closed",
       "github": ""
     },
     {
-      "name": "Content Workbench",
+      "name": "ERP System",
       "type": "system",
-      "desc": "Versioned content review workbench: platform-native previews, comments that become agent tasks, approval chain, calendar-linked publish dates and one-click audit export.",
+      "desc": "A local ERP dashboard for the whole company in 1 place: accounting with invoices, payables and expense approvals, inventory and order fulfillment, vendor payment runs, a sales pipeline and a ticket queue. Live demo on placeholder data.",
       "source": "closed",
       "github": ""
     },
     {
-      "name": "Report Generator",
+      "name": "Marketing Agency System",
       "type": "system",
-      "desc": "Zero-AI weekly/monthly e-commerce report pipeline: drop two data exports, get bilingual report images with trends and attribution — pure code, deterministic output.",
+      "desc": "An operating and reporting system built in house for a marketing agency that runs many client accounts: daily and weekly reports on cost, GMV, ROI and orders per account, a live board that refreshes on a schedule, and automated data pulls, all running locally at 0 token so client numbers stay in house.",
       "source": "closed",
       "github": ""
     },
     {
-      "name": "Dispatch Playbook",
-      "type": "agent",
-      "desc": "Orchestrator skill encoding how work gets split, routed by capability, run in parallel, and accepted against verifiable criteria — the difference between a smart agent and a smart team.",
+      "name": "Property Agent CRM",
+      "type": "system",
+      "desc": "A WhatsApp follow up CRM built for property agents: it works a lead list, sends scheduled follow ups, reads each reply to score intent, writes the status back, and hands anything it cannot answer to a human with an alert. Runs locally and answers only from an approved knowledge base.",
       "source": "closed",
       "github": ""
     },
     {
       "name": "ad-video-product-check",
       "type": "skill",
+      "category": "commerce",
+      "categoryLabel": "电商增长运营",
+      "categoryEn": "Commerce operations",
+      "categoryOrder": 2,
       "desc": "Checks a TikTok or Douyin selling video against the real product and flags mismatches in size, texture and claims, with evidence frames and a verdict.",
       "source": "closed",
       "github": ""
@@ -50,6 +54,10 @@
     {
       "name": "geo-audit-suite",
       "type": "skill",
+      "category": "geo",
+      "categoryLabel": "AI 搜索可见性",
+      "categoryEn": "AI search visibility",
+      "categoryOrder": 3,
       "desc": "Audits how a site shows up in AI answers and search, scoring GEO and AEO visibility with a chart and a fix list.",
       "source": "closed",
       "github": ""
@@ -57,6 +65,10 @@
     {
       "name": "视频拆解",
       "type": "skill",
+      "category": "commerce",
+      "categoryLabel": "电商增长运营",
+      "categoryEn": "Commerce operations",
+      "categoryOrder": 2,
       "desc": "Breaks any TikTok or Douyin video into a clean watermark free file, full transcript, on screen text and key frames from one link.",
       "source": "closed",
       "github": ""
