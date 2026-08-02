@@ -1,13 +1,13 @@
 {
   "_readme": "本文件由 Skill 工作台自动生成（勾了「上板」的技能 + works-extras.json 里的系统/agent 作品）。别手改——下次工作台保存会覆盖。网站项目从这里读取渲染作品板。tally=板上作品数，inventory=库存总量（含未上板），页面数字钩子二选一。",
-  "generated": "2026-07-30T23:49:31.003Z",
+  "generated": "2026-08-02T02:30:09.623Z",
   "tally": {
     "skill": 3,
     "system": 3,
     "agent": 1
   },
   "inventory": {
-    "skill": 41,
+    "skill": 49,
     "system": 3,
     "agent": 14
   },
